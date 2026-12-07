@@ -1,5 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从局部平均值到导数极限定理 | 万仕成</title><meta name="description" content="关于导数定义、局部平均值与导数极限定理的学习笔记"><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#232323;font:17px/1.8 Georgia,"Songti SC","Noto Serif SC",serif}.wrap{max-width:820px;margin:auto;padding:50px 30px 90px}a{color:#23609b;text-underline-offset:3px}.back{font:14px system-ui,sans-serif}h1{font-size:clamp(32px,5vw,46px);font-weight:500;line-height:1.3;margin:50px 0 25px}h2{font-size:26px;font-weight:500;line-height:1.4;margin:55px 0 20px;border-bottom:1px solid #dadada;padding-bottom:10px}p{margin:0 0 22px}blockquote{border-left:2px solid #aaa;margin:25px 0;padding:3px 0 3px 20px;color:#555}ul{padding-left:26px}li{margin:0 0 15px}.equation{overflow-x:auto;padding:8px 0;margin:18px 0 24px}.MathJax{font-size:110%!important}footer{font:13px system-ui,sans-serif;border-top:1px solid #dadada;margin-top:70px;padding-top:20px;color:#666}@media(max-width:600px){.wrap{padding:24px 20px 65px}h1{margin-top:35px}h2{margin-top:44px}}</style><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><main class="wrap"><a class="back" href="./index.html#notes">← 返回主页 / Back to home</a><h1>从局部平均值到导数极限定理</h1>
 <blockquote>一个疑问：导数定义里让两点不断靠近，研究的是割线斜率；导函数的极限却是在研究邻近各点的切线斜率。这两种极限能否联系起来？</blockquote>
+<h2>阅读提示</h2>
+<p>这篇笔记要回答一个问题：若 $F&#x27;(x)$ 在 $a$ 附近趋于 $L$，能否推出 $F&#x27;(a)=L$？读完应能区分“固定点处的差商极限”和“邻近点处的导数极限”，并说清连接它们所需的连续性与中值定理。</p>
+<p>建议先熟悉导数定义、拉格朗日中值定理，以及变上限积分与导数的关系。阅读时可以沿着这条线索：<strong>积分平均值 → 差商 → 中值定理 → 导数极限定理 → 条件与反例</strong>。</p>
 <h2>1. 最初的疑问</h2>
 <p>以前我总觉得导数定义有些孤立：</p>
 <div class="equation">\[F'(a)=\lim_{h\to0}\frac{F(a+h)-F(a)}h.\]</div>
@@ -40,7 +43,7 @@
 <p>证毕。左侧同理；若 $F$ 在 $a$ 连续、在两侧去心邻域可导，且 $\lim_{x\to a}F&#x27;(x)=L$，则 $F&#x27;(a)=L$。</p>
 <p>这个等式背后的想法很简单：<strong>每一条连接 $a$ 与 $a+h$ 的割线，都有一条位于其间、斜率相同的切线。</strong> 当区间缩短，那条切线的位置也被迫靠近 $a$。这就是两个看似不同的极限终于接上的地方。</p>
 <h2>4. 条件究竟在保护什么？</h2>
-<ul><li><strong>不能漏掉端点连续性。</strong> 例如令 $F(0)=0$，$F(x)=1$（$x&gt;0$）。此时右侧邻域内 $F&#x27;(x)=0$，但 $F$ 在 $0$ 不右连续，右差商为 $1/h$，并不存在有限右导数。</li><li><strong>不能把一条数列上的差商极限当成导数。</strong> 例如令 $F(0)=0$，$F(x)=x\sin(\pi/x)$（$x&gt;0$）。沿 $h=1/n$ 的差商恒为 $0$，但沿一般 $h\to0^+$，差商 $\sin(\pi/h)$ 没有极限。</li><li><strong>也不需要导函数连续。</strong> 定理只假设附近导数的极限存在；当端点的导数由定理得到后，才可以说导函数在该端点相应地连续。Darboux 定理说的是导函数具有<strong>介值性</strong>，不是导函数处处连续，也不是本证明的必要条件。</li></ul>
+<ul><li><strong>不能漏掉端点连续性。</strong> 例如令 $F(0)=0$，$F(x)=1$（$x&gt;0$）。此时右侧邻域内 $F&#x27;(x)=0$，但 $F$ 在 $0$ 不右连续，右差商为 $1/h$，并不存在有限右导数。</li><li><strong>不能把一条数列上的差商极限当成导数。</strong> 例如令 $F(0)=0$，$F(x)=x\sin(\pi/x)$（$x&gt;0$）。沿 $h=1/n$ 的差商恒为 $0$，但沿一般 $h\to0^+$，差商 $\sin(\pi/h)$ 没有极限。</li><li><strong>结论不能倒推前提。</strong> 令 $F(0)=0$，$F(x)=x^2\sin(1/x)$（$x&gt;0$）。右差商为 $h\sin(1/h)\to0$，所以 $F&#x27;_+(0)=0$；但 $x&gt;0$ 时 $F&#x27;(x)=2x\sin(1/x)-\cos(1/x)$，当 $x\to0^+$ 时没有极限。端点有导数，并不保证邻近导数的极限存在。</li><li><strong>也不需要导函数连续。</strong> 定理只假设附近导数的极限存在；当端点的导数由定理得到后，才可以说导函数在该端点相应地连续。Darboux 定理说的是导函数具有<strong>介值性</strong>，不是导函数处处连续，也不是本证明的必要条件。</li></ul>
 <h2>5. 这次研究真正连接了什么？</h2>
 <p>我最初把注意力放在两种极限的形式上；积分题则让我看见了更具体的桥梁：</p>
 <div class="equation">\[\underbrace{\frac1h\int_a^{a+h}f(x)\,dx}_{\text{局部平均值}}
@@ -49,4 +52,7 @@
 \underbrace{f(a)}_{\text{连续点处的瞬时变化率}},
 \quad F(t)=\int_a^t f(x)\,dx.\]</div>
 <p>而导数极限定理告诉我：在适当的连续性、可导性与导数极限条件下，<strong>割线的极限也可以由邻近切线的极限来确定</strong>。</p>
-<p>两条路都在研究“邻近的信息怎样决定一点的变化率”，但依赖的条件不同；把它们分清楚，关联才真正成立。</p><footer>万仕成 · 数学学习笔记</footer></main></body></html>
+<p>两条路都在研究“邻近的信息怎样决定一点的变化率”，但依赖的条件不同；把它们分清楚，关联才真正成立。</p>
+<h2>读完后试一试</h2>
+<ol><li>设 $F$ 在 $0$ 右连续，在 $(0,1)$ 可导，且 $\lim_{x\to0^+}F&#x27;(x)=3$。不直接计算差商，怎样得到 $F&#x27;_+(0)$？</li><li>如果只知道 $F&#x27;(1/n)\to3$，能否照搬上面的证明？哪一步失去依据？</li></ol>
+<p><strong>核对。</strong> 第一题：对每个小的 $h&gt;0$ 用中值定理，取 $\xi_h\in(0,h)$，于是 $[F(h)-F(0)]/h=F&#x27;(\xi_h)\to3$。第二题：不能；中值定理给出的 $\xi_h$ 一般不等于 $1/n$。只知道这一列点上的导数值，无法控制所有趋近 $0$ 的 $\xi_h$。</p><footer>万仕成 · 数学学习笔记</footer></main></body></html>
