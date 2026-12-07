@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>柯西凝聚：为什么把一串项压成倍尺度的项 | 万仕成</title><meta name="description" content="万仕成的数学学习笔记"><style>*{box-sizing:border-box}body{margin:0;background:#fff;color:#232323;font:17px/1.8 Georgia,"Songti SC","Noto Serif SC",serif}.wrap{max-width:820px;margin:auto;padding:50px 30px 90px}a{color:#23609b;text-underline-offset:3px}.back{font:14px system-ui,sans-serif}h1{font-size:clamp(32px,5vw,46px);font-weight:500;line-height:1.3;margin:50px 0 25px}h2{font-size:26px;font-weight:500;line-height:1.4;margin:55px 0 20px;border-bottom:1px solid #dadada;padding-bottom:10px}p{margin:0 0 22px}blockquote{border-left:2px solid #aaa;margin:25px 0;padding:3px 0 3px 20px;color:#555}ul{padding-left:26px}li{margin:0 0 15px}.equation{overflow-x:auto;padding:8px 0;margin:18px 0 24px}.MathJax{font-size:110%!important}footer{font:13px system-ui,sans-serif;border-top:1px solid #dadada;margin-top:70px;padding-top:20px;color:#666}@media(max-width:600px){.wrap{padding:24px 20px 65px}h1{margin-top:35px}h2{margin-top:44px}}</style><script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><main class="wrap"><a class="back" href="./index.html#notes">← 返回主页 / Back to home</a><h1>柯西凝聚：为什么把一串项压成倍尺度的项</h1>
+<blockquote>对非负递减数列，按长度不断翻倍的区间分组，可以把原级数的敛散性转化为另一个更容易判断的级数。</blockquote>
+<h2>从分组开始</h2>
+<p>设 $a_n\ge0$ 且从某项起单调不增。把 $2^k$ 到 $2^{k+1}-1$ 的项合成一组：</p>
+<div class="equation">\[B_k=\sum_{n=2^k}^{2^{k+1}-1}a_n.\]</div>
+<p>这一组恰好有 $2^k$ 项。因为 $a_n$ 递减，组内每项不超过首项，也不小于下一组的首项，所以</p>
+<div class="equation">\[2^k a_{2^{k+1}}\le B_k\le2^k a_{2^k}.\]</div>
+<p>把每组压成一个数时，长度 $2^k$ 与首项 $a_{2^k}$ 相乘，正是柯西凝聚后出现的量。</p>
+<h2>两个方向都要证明</h2>
+<p>记 $c_k=2^k a_{2^k}$，上面的估计就是</p>
+<div class="equation">\[\frac12c_{k+1}\le B_k\le c_k.\]</div>
+<p>若 $\sum c_k$ 收敛，右侧上界和比较判别法推出 $\sum B_k$ 收敛。反过来，若 $\sum B_k$ 收敛，左侧下界说明 $\sum c_{k+1}$ 收敛。加上有限个首项不影响敛散性，因此</p>
+<div class="equation">\[\boxed{\sum_{n=1}^{\infty}a_n\text{ 收敛}\quad\Longleftrightarrow\quad\sum_{k=0}^{\infty}2^k a_{2^k}\text{ 收敛}.}\]</div>
+<p>这就是柯西凝聚判别法。<strong>非负</strong>保证比较判别法可用；<strong>最终递减</strong>保证每一组可被首尾项夹住。这些条件不能在套公式时省掉。</p>
+<h2>用它看一类对数级数</h2>
+<p>对 $n\ge3$，考虑</p>
+<div class="equation">\[a_n=\frac1{n\log n(\log\log n)^p},\qquad p\in\mathbb R.\]</div>
+<p>从足够大的 $n$ 开始，$a_n$ 正且递减。第一次凝聚得到</p>
+<div class="equation">\[2^ka_{2^k}
+=\frac1{k\log2\,[\log(k\log2)]^p}
+\asymp\frac1{k(\log k)^p}.\]</div>
+<p>再凝聚一次，就与 $\sum_m m^{-p}$ 同敛散。因此原级数在 $p&gt;1$ 时收敛，在 $p\le1$ 时发散。符号 $\asymp$ 表示两侧有与指标无关的正常数倍估计，并不表示两项相等。</p>
+<h2>读完后试一试</h2>
+<p>若 $a_n=1/n$，凝聚后的项是什么？它与原级数的敛散性是否一致？</p>
+<p><strong>核对。</strong> $2^ka_{2^k}=1$，凝聚级数是 $1+1+\cdots$，发散，与调和级数一致。真正值得记住的不是这个结论，而是每个倍尺度区间的项数恰好补偿了 $1/n$ 的衰减。</p><footer>万仕成 · 数学学习笔记</footer></main></body></html>
